@@ -90,43 +90,48 @@ const obtenerUsuarioPorId = async (req, res) => {
   }
 };
 
-/**
- * PATCH /usuarios/:id
- * Actualiza un usuario existente
- */
 const actualizarUsuario = async (req, res) => {
   try {
     // TODO: Paso 1 - Validar los datos con updateUsuarioSchema
     const validacion_datos = updateUsuarioSchema.validate(req.body);
-     // valida si los datos que dio el usuario estan bien
+    
+    // valida si los datos que dio el usuario estan bien
+    if (validacion_datos.error) {
+      return sendError(res, validacion_datos.error.message, 400);
+    }
+
     // TODO: Paso 2 - Obtener el ID de req.params
-   const  id = req.params.id;
-   // con req.params  trae el id que viene en la URL y lo guarda en la variable id
+    const id = req.params.id;
+    
+    // con req.params trae el id que viene en la URL y lo guarda en la variable id
+
     // TODO: Paso 3 - Llamar al servicio actualizarUsuario(id, value)
-    const actualizados= await usuarioService.actualizados(
+    const actualizados = await usuarioService.actualizarUsuario(
       id,
       validacion_datos.value
     );
-    // Actualiza el usuario usando el id con sus nuevos datos y lo guarda en la valiable actualizados
+
+    // Actualiza el usuario usando el id con sus nuevos datos y lo guarda en la variable actualizados
+
     // TODO: Paso 4 - Si retorna null, enviar error 404
-      if (!actualizados) {
-      return sendError(
-        res,
-        'El usuario no existe',
-        404
-      );
+    if (!actualizados) {
+      return sendError(res, 'El usuario no existe', 404);
     }
-    // es para ver si el usuario real mente existe
+
+    // es para ver si el usuario realmente existe
+
     // TODO: Paso 5 - Si todo está bien, responder con sendSuccess()
     return sendSuccess(
       res,
       actualizados,
       'El usuario se actualizo'
     );
+
   } catch (error) {
     return sendError(res, 'Error al actualizar usuario', 500);
   }
 };
+
 
 /**
  * DELETE /usuarios/:id

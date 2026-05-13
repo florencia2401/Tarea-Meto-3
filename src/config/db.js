@@ -7,8 +7,8 @@ const AppDataSource = new DataSource({
   host: process.env.DB_HOST || 'localhost',
   port: parseInt(process.env.DB_PORT || '5432'),
   username: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'password',
-  database: process.env.DB_NAME || 'metodo0logia_db',
+  password: process.env.DB_PASSWORD || '123',
+  database: process.env.DB_NAME || 'metodologia_db',
   synchronize: true, // Auto-crear tablas (solo para desarrollo)
   logging: false,
   entities: [Usuario],

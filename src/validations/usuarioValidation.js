@@ -49,16 +49,44 @@ const createUsuarioSchema = Joi.object({
 // Esquema para actualizar un usuario (todos los campos opcionales)
 // TODO: Por completar cuando implementes PATCH
 const updateUsuarioSchema = Joi.object({
-  // Ayudita: Usa las mismas validaciones de arriba pero con required() removido
-  // Ejemplo: 
-  // nombre: Joi.string().alphanum().min(3).max(30).optional(){
-  nombre: Joi.string().min(3).max(40).optional(),
-  apellido: Joi.string().min(3).max(40).optional(),
-  email: Joi.string().email().optional(),
-  edad: Joi.number().integer().min(0).optional()
-  // sirve para validar los datos
-}).min(1); // Al menos debe enviarse un campo
-
+nombre: Joi.string()
+    .alphanum()
+    .min(3)
+    .max(30)
+    .optional()
+    .messages({
+      'string.empty': 'El nombre no puede estar vacío',
+      'string.min': 'El n ombre debe tener al menos 3 caracteres'
+    }),
+  
+  apellido: Joi.string()
+    .alphanum()
+    .min(3)
+    .max(30)
+    .optional()
+    .messages({
+      'string.empty': 'El apellido no puede estar vacío',
+      'string.min': 'El apellido debe tener al menos 3 caracteres'
+    }),
+  
+  email: Joi.string()
+    .email()
+    .optional()
+    .messages({
+      'string.email': 'Debes ingresar un email válido',
+      'string.empty': 'El email no puede estar vacío'
+    }),
+  
+  edad: Joi.number()
+    .integer()
+    .min(18)
+    .max(120)
+    .optional()
+    .messages({
+      'number.min': 'Debes ser mayor de 18 años',
+      'number.max': 'La edad no puede superar 120 años'
+    })
+  }).min(1); // Al menos debe enviarse un campo
 module.exports = {
   createUsuarioSchema,
   updateUsuarioSchema
