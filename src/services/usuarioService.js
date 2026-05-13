@@ -25,7 +25,9 @@ const crearUsuario = async (datosUsuario) => {
 const obtenerTodosLosUsuarios = async () => {
   // TODO: Implementar la obtención de todos los usuarios
   // Ayudita: Usa usuarioRepository.find()
-  return [];
+ const todos_usuarios = await usuarioRepository.find();
+  // todos los usuarios desde el repository(hace consulta bd) y se guarda en  todos_usuarios
+  return todos_usuarios;
 };
 
 /**
@@ -36,7 +38,10 @@ const obtenerTodosLosUsuarios = async () => {
 const obtenerUsuarioPorId = async (id) => {
   // TODO: Implementar la obtención de un usuario por ID
   // Ayudita: Usa usuarioRepository.findOneBy({ id })
-  return null;
+  const usuario_obtenido = await usuarioRepository.findOneBy({ id });
+  //findOneBy busca un solo registro en este cado id
+  // busca usuario en la base de datos por el id  y guarda el usuario_obtenido.
+  return usuario_obtenido;
 };
 
 /**
@@ -48,8 +53,12 @@ const obtenerUsuarioPorId = async (id) => {
 const actualizarUsuario = async (id, datosActualizados) => {
   // TODO: Implementar la actualización de un usuario
   // Ayudita: Primero usa usuarioRepository.update(id, datosActualizados)
+  await usuarioRepository.update(id, datosActualizados);
+  //actualiza a un usuario en la base de datos usando el id
+  //update para modificar datos existentes
   // Y luego retorna el usuario actualizado usando obtenerUsuarioPorId(id)
-  return null;
+   return  await obtenerUsuarioPorId(id);
+   // tiene que volver a consultar porque el update no teda el usuario actualizado
 };
 
 /**
@@ -60,7 +69,10 @@ const actualizarUsuario = async (id, datosActualizados) => {
 const eliminarUsuario = async (id) => {
   // TODO: Implementar la eliminación de un usuario
   // Ayudita: Usa usuarioRepository.delete(id) y verifica result.affected
-  return false;
+   const eliminado = await usuarioRepository.delete(id);
+   //elimina un usuario de la base de datos usando el id
+  return eliminado.affected > 0;
+  // esto convierte ele resultado en verdadero o falso 
 };
 
 module.exports = {

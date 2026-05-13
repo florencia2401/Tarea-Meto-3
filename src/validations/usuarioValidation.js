@@ -51,7 +51,12 @@ const createUsuarioSchema = Joi.object({
 const updateUsuarioSchema = Joi.object({
   // Ayudita: Usa las mismas validaciones de arriba pero con required() removido
   // Ejemplo: 
-  // nombre: Joi.string().alphanum().min(3).max(30).optional()
+  // nombre: Joi.string().alphanum().min(3).max(30).optional(){
+  nombre: Joi.string().min(3).max(40).optional(),
+  apellido: Joi.string().min(3).max(40).optional(),
+  email: Joi.string().email().optional(),
+  edad: Joi.number().integer().min(0).optional()
+  // sirve para validar los datos
 }).min(1); // Al menos debe enviarse un campo
 
 module.exports = {
